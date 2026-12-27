@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Start with `npx dyrected doctor`. It loads the config and lists the active plugins and common mistakes. Change nothing in stored data or secrets until you have named the cause and the person agrees.
+Start with `npx dyrected doctor`. It reports missing secrets, email rules that cannot send, broken menu entries and, for Cloud, a deployment that is behind the config, each with a fix. Change nothing in stored data or secrets until you have named the cause and the person agrees.
 
 | Symptom | Likely cause | Check | Fix |
 | --- | --- | --- | --- |
 | A plugin's page is missing from the admin | Installed but not turned on, or its admin screen not registered | Is it in `plugins`? Does `doctor` list it? Next.js: is its `/admin` entry passed to the admin? | `plugins.md` |
-| New fields missing after a release (Cloud) | `dyrected deploy` didn't run | Dashboard, **Deployments** | Deploy, after the steps in `cloud.md` |
-| Changed a default in code, site still shows the old text | Stored content wins; seeding happens once | Open the entry in the admin | Edit it there |
+| New fields missing after a release (Cloud) | `dyrected deploy` didn't run | `npx dyrected deploy --check` | Deploy, after the steps in `cloud.md` |
+| Changed a default in code, site still shows the old text | Stored content wins; seeding happens once | `npx dyrected content diff` | Edit it in the admin, or follow `diff --out` with `content import` |
 | `Access denied: create` while seeding | Seeding from a signed-out request | Where the seed runs | Use `initialData`, not a page request |
 | `MISSING_API_KEY` | The request to Cloud has no `x-api-key` | Is `…_DYRECTED_API_KEY` set where this code runs? | Set it for that environment and rebuild |
 | Works locally, fails on Cloud | Node API or native module, or a CPU or time limit | `npx dyrected bundle --check`; function logs | `cloud.md` |
