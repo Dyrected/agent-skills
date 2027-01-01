@@ -1,6 +1,6 @@
 # MCP: letting AI tools work with the content
 
-Every Dyrected app can serve an MCP server at `/api/mcp`, so Claude, Cursor, Lovable and other tools can read
+Every Dyrected app can serve an MCP server at `<API address>/api/mcp` (`/dyrected/api/mcp` when self-hosted inside a Next.js or Nuxt app; on Cloud, copy the address from the **AI tools** page), so Claude, Cursor, Lovable and other tools can read
 the content model and change content with the owner's permission. You don't build tools for this.
 
 ## Turn it on
@@ -30,6 +30,11 @@ never put it in a `NEXT_PUBLIC_`, `NUXT_PUBLIC_` or `VITE_` variable.
 | Edit & publish | Also change the live site |
 
 Suggest **Propose changes** unless the person asks for more. A token can never do more than its owner can.
+
+## Editing with the tools
+
+- To change one value inside a block or row, pass `set: { "sections.0.statements.3.text": "New" }` to the update tools. Each step is a field name, a row id or a position from `0`. Send the whole field in `data` to add, remove or reorder rows.
+- After approval, `getProposal` says `live: false` when the change was only saved as a draft. Tell the person it still needs publishing.
 
 ## What one tool can see
 
